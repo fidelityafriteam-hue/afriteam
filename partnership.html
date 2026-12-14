@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Apply to explore a supplier, manufacturer, distribution, technical, logistics or business partnership with TeamAfriSale in Kenya.">
   <meta name="theme-color" content="#8fe3ad">
-  <link rel="canonical" href="https://teamafrisale.com/partnership>
+  <link rel="canonical" href="https://teamafrisale.com/partnership.html">
   <title>Partnership Sign-Up | TeamAfriSale</title>
   <style>
     :root{--green:#245c43;--mint:#8fe3ad;--gold:#c9a24d;--ink:#173f2c;--muted:#53695b;--line:#d5e9d9}
@@ -132,8 +132,8 @@
       </div>
       <div class="notice"><strong>Important:</strong> Submitting this form is an expression of interest only. It does not automatically appoint you as a TeamAfriSale agent, supplier, distributor or partner. All applications are subject to review, verification, due diligence and a separate written agreement where appropriate. Investment enquiries are preliminary and are not a public offer or a promise of returns.</div>
       <label class="consent"><input id="consent" type="checkbox" required><span>I confirm that I am authorised to submit these details and agree that TeamAfriSale may use them to review and respond to this partnership enquiry. *</span></label>
-      <button class="button" type="submit">Submit Partnership Enquiry via WhatsApp</button>
-      <p class="note">On submission, WhatsApp will open with your application details ready to send to TeamAfriSale at +254 727 423 376. Nothing is saved in a website database by this form. Please do not include passwords, bank details or confidential personal documents.</p>
+      <button class="button" type="submit">Submit Partnership Application</button>
+      <p class="note">Your application is submitted securely to the TeamAfriSale application register. You will receive a reference number when it has been recorded. Please do not include passwords, bank details or confidential personal documents.</p>
       <p id="formStatus" class="note" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -145,36 +145,30 @@
   <p class="note" style="color:#d7f5df">A market brand of Fidelity Africa Team Ltd. © 2026 All rights reserved.</p>
 </footer>
 <script>
-document.getElementById('partnershipApplication').addEventListener('submit', function(event) {
+document.getElementById('partnershipApplication').addEventListener('submit', async function(event) {
   event.preventDefault();
+  const status = document.getElementById('formStatus');
   const selected = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(el => el.value);
-  if (!selected.length) {
-    document.getElementById('formStatus').textContent = 'Please select at least one relevant category.';
-    return;
-  }
-  const get = id => document.getElementById(id).value.trim() || 'Not provided';
-  const lines = [
-    'TEAMAFRISALE PARTNERSHIP APPLICATION',
-    'Partnership type: ' + get('partnerType'),
-    'Relevant categories: ' + selected.join(', '),
-    'Country: ' + get('partnerCountry'),
-    'Company: ' + get('companyName'),
-    'Registration number: ' + get('regNumber'),
-    'Website/profile: ' + get('website'),
-    'Business location: ' + get('businessLocation'),
-    'Contact person: ' + get('contactName'),
-    'Position: ' + get('jobTitle'),
-    'Email: ' + get('email'),
-    'Phone/WhatsApp: ' + get('phone'),
-    'Markets served: ' + get('markets'),
-    'Catalogue/profile link: ' + get('catalogue'),
-    'Proposal: ' + get('proposal'),
-    'Requirements/supporting information: ' + get('requirements'),
-    'Consent: Applicant confirmed authority and consent to review/respond.'
-  ];
-  const message = lines.join('\n');
-  document.getElementById('formStatus').textContent = 'Opening WhatsApp with your application. Please press Send in WhatsApp to submit it.';
-  window.open('https://wa.me/254727423376?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  if (!selected.length) { status.textContent = 'Please select at least one relevant category.'; return; }
+  const get = id => document.getElementById(id).value.trim();
+  const payload = {
+    partnershipType:get('partnerType'), categories:selected, country:get('partnerCountry'),
+    companyName:get('companyName'), registrationNumber:get('regNumber'), website:get('website'),
+    businessLocation:get('businessLocation'), contactName:get('contactName'), jobTitle:get('jobTitle'),
+    email:get('email'), phone:get('phone'), markets:get('markets'), catalogue:get('catalogue'),
+    proposal:get('proposal'), requirements:get('requirements'), consent:document.getElementById('consent').checked
+  };
+  const submit=this.querySelector('button[type="submit"]');
+  submit.disabled=true; submit.textContent='Submitting securely…'; status.textContent='Please wait while we record your application.';
+  try {
+    const response=await fetch('/api/partnership',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'We could not submit your application.');
+    status.textContent='Thank you. Your application has been securely recorded. Your reference number is '+result.reference+'. TeamAfriSale will review your enquiry and contact you using the details provided.';
+    this.reset();
+  } catch(error) {
+    status.textContent=error.message+' You may alternatively email fidelityafriteam@gmail.com or WhatsApp +254 727 423 376.';
+  } finally { submit.disabled=false; submit.textContent='Submit Partnership Application'; }
 });
 </script>
 </body>
