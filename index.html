@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore solar energy, LPG and gas equipment, properties, water pumps, and electronics and electrical products with TeamAfriSale. Send a sourcing enquiry in Kenya.">
+  <meta name="description" content="Explore solar panels, hybrid inverters, lithium batteries, home solar systems, solar lights and solar water pumps with TeamAfriSale in Kenya.">
   <meta name="theme-color" content="#075c43">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TeamAfriSale | Order. Source. Supply. Deliver.">
+  <meta property="og:title" content="Solar Panels, Inverters &amp; Batteries | TeamAfriSale">
   <meta property="og:description" content="TeamAfriSale is preparing a sourcing enquiry service for solar, gas equipment, properties, water pumps and electronics in Kenya.">
   <meta property="og:url" content="https://teamafrisale.com/">
   <link rel="canonical" href="https://teamafrisale.com/">
-  <title>TeamAfriSale | Order. Source. Supply. Deliver.</title>
+  <title>Solar Panels, Inverters &amp; Batteries | TeamAfriSale</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; color: #18312a; line-height: 1.6; }
@@ -94,6 +94,18 @@
     nav a { text-decoration:none; padding:5px 0; }
     nav a:hover, nav a:focus { color:#6c4d12; text-decoration:underline; }
     .hero { min-height:430px; }
+    .solar-home-hero { grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr); gap:28px; align-items:center; padding-top:38px; padding-bottom:38px; }
+    .solar-home-hero .hero-content { max-width:540px; }
+    .solar-home-hero h1 { font-size:clamp(32px,4vw,49px); }
+    .solar-showcase { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .solar-feature-card { min-width:0; overflow:hidden; display:flex; flex-direction:column; background:#fff; border:1px solid #c9a24d99; border-radius:12px; color:#173f2c; text-decoration:none; box-shadow:0 5px 18px #245c4312; transition:transform .15s,box-shadow .15s; }
+    .solar-feature-card:hover,.solar-feature-card:focus { transform:translateY(-3px); box-shadow:0 8px 22px #245c4325; outline:2px solid #c9a24d; outline-offset:2px; }
+    .solar-feature-card img { display:block; width:100%; height:105px; padding:7px; object-fit:contain; background:#fff; }
+    .solar-feature-card span { display:block; padding:8px 10px 10px; border-top:1px solid #edf2ed; }
+    .solar-feature-card strong { display:block; font-size:14px; line-height:1.25; }
+    .solar-feature-card small { display:block; margin-top:3px; color:#5c6f61; font-size:11px; line-height:1.3; }
+    .solar-disclaimer { grid-column:1/-1; max-width:none!important; margin:0; color:#52675a; font-size:11px!important; line-height:1.4; }
+
     .hero-side { box-shadow:0 12px 32px #245c4314; }
     .hero-primary { background:#245c43; color:#fff; border:1px solid #c9a24d; }
     .hero-secondary { background:#fffdf6; border:1px solid #c9a24d; color:#245c43; }
@@ -132,7 +144,7 @@
       .brand { font-size:25px; }
       nav { gap:10px 14px; }
       nav a { font-size:14px; }
-      .hero { grid-template-columns:1fr; gap:28px; padding:42px 5%; }
+      .hero { grid-template-columns:1fr; gap:24px; padding:34px 5%; }\n      .solar-home-hero { grid-template-columns:1fr; }\n      .solar-showcase { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }\n      .solar-feature-card img { height:92px; }\n      .solar-feature-card strong { font-size:13px; }
       .hero h1 { letter-spacing:-.5px; }
       .hero-side { padding:20px; }
       .hero-points { gap:8px 14px; }
@@ -165,30 +177,50 @@
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero solar-home-hero" id="home">
       <div class="hero-content">
-        <span class="hero-kicker">YOUR SOURCING &amp; SUPPLY ENQUIRY HUB</span>
-        <h1>Find What You Need.<br><span class="hero-highlight">We Help You Source It.</span></h1>
-        <p class="hero-lead">From solar energy and gas equipment to properties, water pumps, and electronics and electrical products, TeamAfriSale is preparing to connect customer needs with suitable supply options.</p>
-        <p class="hero-location">Proudly starting from Kenya's coast, with a vision to serve customers across Kenya and African markets.</p>
+        <span class="hero-kicker">TEAMAFRISALE SOLAR SHOWCASE</span>
+        <h1>Power Your Home &amp; Business.<br><span class="hero-highlight">Explore Solar Solutions.</span></h1>
+        <p class="hero-lead">Discover popular solar panels, hybrid inverters, lithium batteries, complete solar systems, solar lighting and water-pumping options.</p>
+        <p class="hero-location">Starting from Kenya's Coast. Tell us what you need and we will check suitable product options, specifications and supplier quotations.</p>
         <div class="hero-actions">
-          <a class="button hero-primary" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener">Order or Enquire on WhatsApp <span aria-hidden="true"></span></a>
-          <a class="button hero-secondary" href="#categories">Explore Categories <span aria-hidden="true">→</span></a>
+          <a class="button hero-primary" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20would%20like%20a%20solar%20product%20quotation.%20Please%20help%20me%20choose%20a%20suitable%20system." target="_blank" rel="noopener">Request a Solar Quote</a>
+          <a class="button hero-secondary" href="#more-verified-products">View Solar Products</a>
         </div>
-        <div class="hero-points" aria-label="Our service approach">
-          <span>✓ Sourcing enquiries</span>
-          <span>✓ Supplier options to be checked</span>
-          <span>✓ Delivery terms agreed in advance</span>
+        <div class="hero-points" aria-label="Solar enquiry information">
+          <span>✓ Home &amp; business backup</span>
+          <span>✓ Product options to be checked</span>
+          <span>✓ Quotes confirmed before ordering</span>
         </div>
         <p class="hero-tagline">Your Needs, Our Mission. <span>Order. Source. Supply. Deliver.</span></p>
       </div>
-      <div class="hero-side" aria-label="What we help you do">
-        <div class="hero-side-label">ONE PLACE TO START</div>
-        <div class="hero-feature"><span>01</span><div><strong>Tell us what you need</strong><small>Share your product and requirements</small></div></div>
-        <div class="hero-feature"><span>02</span><div><strong>Explore supply options</strong><small>Review availability and quotation</small></div></div>
-        <div class="hero-feature"><span>03</span><div><strong>Agree and arrange delivery</strong><small>Proceed when terms are confirmed</small></div></div>
-        <a class="hero-side-link" href="#source">Have a specific product in mind? Start here →</a>
+      <div class="solar-showcase" aria-label="Featured solar product categories">
+        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20solar%20panels.%20Please%20confirm%20wattage%2C%20brand%2C%20warranty%20and%20delivery." target="_blank" rel="noopener">
+          <img src="https://zaionsolarkenya.co.ke/media/product_images/jinko2.png" alt="Jinko bifacial solar panel" loading="eager" decoding="async">
+          <span><strong>Solar Panels</strong><small>High-efficiency PV modules</small></span>
+        </a>
+        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20a%20hybrid%20solar%20inverter.%20Please%20confirm%20capacity%2C%20battery%20compatibility%20and%20warranty." target="_blank" rel="noopener">
+          <img src="https://multline.co.ke/wp-content/uploads/2024/09/srne-4.jpeg" alt="SRNE hybrid solar inverter" loading="eager" decoding="async">
+          <span><strong>Hybrid Inverters</strong><small>Home &amp; business backup</small></span>
+        </a>
+        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20a%20lithium%20solar%20battery.%20Please%20confirm%20usable%20capacity%2C%20voltage%20and%20warranty." target="_blank" rel="noopener">
+          <img src="https://multline.co.ke/wp-content/uploads/2024/08/Felicity-5kWh-48v-Lithium-Solar-Battery-in-Kenya.webp" alt="Felicity lithium solar battery" loading="eager" decoding="async">
+          <span><strong>Lithium Batteries</strong><small>Energy storage solutions</small></span>
+        </a>
+        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20a%20complete%20home%20solar%20system.%20Please%20help%20size%20it%20for%20my%20appliances." target="_blank" rel="noopener">
+          <img src="https://kreatives.co.ke/public/uploads/all/ct1CwcyJlBPeiXGO6SiYRGRBK4M4GAB5PtyEVIcK.webp" alt="Complete home solar kit with panels, inverter and battery" loading="eager" decoding="async">
+          <span><strong>Home Solar Systems</strong><small>Complete system options</small></span>
+        </a>
+        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20solar%20street%20or%20security%20lights.%20Please%20confirm%20brightness%2C%20battery%20and%20warranty." target="_blank" rel="noopener">
+          <img src="https://solarvet.co.ke/wp-content/uploads/2025/03/100W-SOLAR-LED-STREET-LIGHT.jpg" alt="Solar LED street light" loading="eager" decoding="async">
+          <span><strong>Solar Street Lights</strong><small>Outdoor &amp; security lighting</small></span>
+        </a>
+        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20need%20a%20solar%20water%20pump.%20Please%20help%20check%20the%20right%20pump%20for%20my%20water%20source%20and%20required%20flow." target="_blank" rel="noopener">
+          <img src="https://www.dripstech.co.ke/images/gmc/406bf3e2.jpg" alt="Solar submersible borehole water pump" loading="eager" decoding="async">
+          <span><strong>Solar Water Pumps</strong><small>Farm &amp; water supply needs</small></span>
+        </a>
       </div>
+      <p class="solar-disclaimer">Product photos are supplier reference examples only. TeamAfriSale stock, supplier relationship, prices and availability are not implied; all details are checked before an order.</p>
     </section>
 
 <section id="categories" style="padding:35px 16px;text-align:center;background:#f4f8f4;">
