@@ -87,6 +87,19 @@
     .tagline, nav a, #searchStatus { color:#173f2c; }
     nav a { text-decoration:underline; text-decoration-color:var(--brand-gold); text-underline-offset:4px; }
     .hero { background:radial-gradient(circle at 85% 15%,#c9a24d 0,transparent 28%),linear-gradient(125deg,#d9f9e4,#8fe3ad 60%,#f8fff9); color:#173f2c; }
+    header { border-bottom:3px solid var(--brand-gold); }
+    .brand { letter-spacing:.4px; color:#173f2c; }
+    .tagline { font-size:13px; font-weight:600; letter-spacing:.5px; }
+    nav { gap:12px 20px; }
+    nav a { text-decoration:none; padding:5px 0; }
+    nav a:hover, nav a:focus { color:#6c4d12; text-decoration:underline; }
+    .hero { min-height:430px; }
+    .hero-side { box-shadow:0 12px 32px #245c4314; }
+    .hero-primary { background:#245c43; color:#fff; border:1px solid #c9a24d; }
+    .hero-secondary { background:#fffdf6; border:1px solid #c9a24d; color:#245c43; }
+    .hero-secondary:hover { background:#fff4d9; }
+    .category-card { box-shadow:0 4px 15px #245c4310; }
+    .category-card:hover, .category-card:focus { outline-color:#c9a24d; }
     .hero-kicker,.hero-highlight,.hero-tagline span,.hero-feature > span,.hero-side-label { color:#245c43; }
     .hero .hero-lead,.hero .hero-location,.hero-points,.hero-feature strong,.hero-feature small,.hero-tagline { color:#173f2c; }
     .hero-side { border-color:#c9a24d; background:#ffffffa8; }
@@ -133,14 +146,15 @@
   <header>
     <div class="brand">TeamAfriSale</div>
     <div class="tagline">Order. Source. Supply. Deliver.</div>
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#products">Products & Services</a><a href="#verified-products">Supplier References</a><a href="#more-verified-products">More Supplier Listings</a><a href="#catalogue">55-Item Catalogue</a><a href="#partners">Global Partners</a><a href="partnership.html">Partner Sign-Up</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products &amp; Services</a>
       <a href="#source">Source For Me</a>
-        <a href="partnership.html">Partnership Sign-Up</a>
       <a href="#how">How It Works</a>
+      <a href="#partners">Partners</a>
+      <a href="partnership.html">Partner Sign-Up</a>
       <a href="#about">About Us</a>
-      <a href="#faq">FAQs</a>
       <a href="#contact">Contact</a>
     </nav>
     <form class="searchbar" id="siteSearch" role="search">
@@ -166,7 +180,7 @@
           <span>✓ Supplier options to be checked</span>
           <span>✓ Delivery terms agreed in advance</span>
         </div>
-        <p class="hero-tagline">Order. Source. Supply. Deliver. <span>Let others flow.</span></p>
+        <p class="hero-tagline">Your Needs, Our Mission. <span>Order. Source. Supply. Deliver.</span></p>
       </div>
       <div class="hero-side" aria-label="What we help you do">
         <div class="hero-side-label">ONE PLACE TO START</div>
