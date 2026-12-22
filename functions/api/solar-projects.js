@@ -7,7 +7,7 @@ export async function onRequestPost({request,env}){
  if(!env.DB)return json({error:'The project enquiry service is being configured. Please contact us on WhatsApp +254727423376.'},503);
  let d;try{d=await request.json()}catch{return json({error:'Invalid request.'},400)}
  const required=['name','phone','location','type'];for(const k of required)if(!clean(d[k],300))return json({error:'Please complete all required fields.'},400);
- if(clean(d.email,254)&&! /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(clean(d.email,254)))return json({error:'Please enter a valid email address.'},400);
+ if(clean(d.email,254)&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(d.email,254)))return json({error:'Please enter a valid email address.'},400);
  const ref='TAS-SOL-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+crypto.randomUUID().slice(0,6).toUpperCase();
  try{await env.DB.prepare(`INSERT INTO solar_project_enquiries(reference,name,phone,email,location,project_type,stage,loads,bill,backup,supply,budget,details) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(ref,clean(d.name,160),clean(d.phone,60),clean(d.email,254),clean(d.location,180),clean(d.type,120),clean(d.stage,100),JSON.stringify(Array.isArray(d.loads)?d.loads.map(x=>clean(x,100)).slice(0,20):[]),clean(d.bill,30),clean(d.backup,100),clean(d.supply,100),clean(d.budget,100),clean(d.details,4000)).run();return json({ok:true,reference:ref},201)}catch(e){return json({error:'We could not save your request. Please try again or contact us by WhatsApp.'},500)}
 }
