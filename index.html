@@ -132,6 +132,14 @@
     .catalogue-card h3 { margin:6px 0; font-size:17px; }
     .catalogue-card p { margin:4px 0 14px; font-size:13px; color:#52675a; }
     .catalogue-enquire { display:inline-block; margin-top:auto; border-radius:7px; padding:9px 10px; text-align:center; text-decoration:none; font-weight:bold; font-size:13px; }
+    .catalogue-details-button { display:inline-block; margin:8px 0; padding:9px 10px; border:1px solid #c9a24d; border-radius:7px; background:#fffdf6; color:#245c43; font:inherit; font-size:13px; font-weight:bold; cursor:pointer; }
+    .product-dialog { width:min(92vw,520px); border:1px solid #c9a24d; border-radius:14px; padding:24px; color:#18312a; box-shadow:0 18px 55px #0004; }
+    .product-dialog::backdrop { background:#102b20a8; }
+    .product-dialog h2 { margin:5px 0 10px; }
+    .product-dialog .dialog-close { float:right; border:0; background:#eef7ef; color:#245c43; border-radius:50%; width:36px; height:36px; font-size:20px; cursor:pointer; }
+    .product-dialog label { display:block; margin-top:12px; }
+    .product-dialog input,.product-dialog textarea { width:100%; padding:11px; margin-top:5px; border:1px solid #b7d9c1; border-radius:7px; font:inherit; }
+    .product-dialog .dialog-note { color:#52675a; font-size:13px; }
     .partner-form { max-width:700px; margin-top:22px; padding:22px; background:#fff; border:1px solid #d5e9d9; border-radius:12px; }
 
     .marketplace-intro { max-width:1180px; margin:0 auto; padding:18px 6%; background:#fff; border-bottom:1px solid #e4eee5; }
@@ -781,6 +789,23 @@
   <a class="button" href="https://wa.me/254732712001?text=Hello%20TeamAfriSale%2C%20I%20have%20a%20product%20inquiry." target="_blank" rel="noopener">Alternative WhatsApp</a>
 </section>
 
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <button class="dialog-close" type="button" id="closeProductDialog" aria-label="Close product details">×</button>
+    <span class="product-category" id="productDialogCategory">PRODUCT CATEGORY</span>
+    <h2 id="productDialogTitle">Product details</h2>
+    <p id="productDialogDescription">Ask TeamAfriSale to check suitable options for this product.</p>
+    <p class="dialog-note">This is a sourcing enquiry, not a live stock or price confirmation. We will need to confirm the exact model, specifications, availability, quotation and delivery arrangements.</p>
+    <form id="productEnquiryForm">
+      <label for="productDialogQuantity">Quantity required</label>
+      <input id="productDialogQuantity" type="text" placeholder="e.g. 2 units, 10 pieces, or not sure">
+      <label for="productDialogLocation">Delivery town / location</label>
+      <input id="productDialogLocation" type="text" placeholder="e.g. Ukunda, Mombasa, Nairobi" required>
+      <label for="productDialogSpecs">Preferred brand or other details (optional)</label>
+      <textarea id="productDialogSpecs" rows="3" placeholder="Tell us the size, capacity, brand or intended use..."></textarea>
+      <button class="button" type="submit">Send product enquiry on WhatsApp</button>
+    </form>
+  </dialog>
+
   </main>
 
   <footer class="site-footer">
@@ -839,6 +864,49 @@
     const catalogueCategory = document.getElementById('catalogueCategory');
     const catalogueCards = Array.from(document.querySelectorAll('.catalogue-card'));
     const catalogueStatus = document.getElementById('catalogueStatus');
+    const productDialog = document.getElementById('productDialog');
+    let selectedProduct = { name: '', category: '', description: '' };
+    catalogueCards.forEach(function(card) {
+      const body = card.querySelector('.catalogue-card-body');
+      const title = card.querySelector('h3');
+      const description = card.querySelector('p');
+      const category = card.querySelector('.product-category');
+      if (!body || !title) return;
+      const detailsButton = document.createElement('button');
+      detailsButton.type = 'button';
+      detailsButton.className = 'catalogue-details-button';
+      detailsButton.textContent = 'View details / Request';
+      detailsButton.addEventListener('click', function() {
+        selectedProduct = {
+          name: title.textContent.trim(),
+          category: category ? category.textContent.trim() : card.dataset.category,
+          description: description ? description.textContent.trim() : 'Ask us to check suitable options and specifications.'
+        };
+        document.getElementById('productDialogCategory').textContent = selectedProduct.category;
+        document.getElementById('productDialogTitle').textContent = selectedProduct.name;
+        document.getElementById('productDialogDescription').textContent = selectedProduct.description;
+        document.getElementById('productDialogQuantity').value = '';
+        document.getElementById('productDialogLocation').value = '';
+        document.getElementById('productDialogSpecs').value = '';
+        productDialog.showModal();
+      });
+      body.insertBefore(detailsButton, body.querySelector('.catalogue-enquire'));
+    });
+    document.getElementById('closeProductDialog').addEventListener('click', function() { productDialog.close(); });
+    productDialog.addEventListener('click', function(event) {
+      if (event.target === productDialog) productDialog.close();
+    });
+    document.getElementById('productEnquiryForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const quantity = document.getElementById('productDialogQuantity').value.trim() || 'Not specified';
+      const location = document.getElementById('productDialogLocation').value.trim();
+      const specs = document.getElementById('productDialogSpecs').value.trim() || 'Not specified';
+      const message = 'Hello TeamAfriSale, I would like to enquire about this catalogue item.\nProduct: ' + selectedProduct.name +
+        '\nCategory: ' + selectedProduct.category + '\nQuantity: ' + quantity + '\nDelivery location: ' + location +
+        '\nPreferred specifications/details: ' + specs + '\nPlease confirm suitable options, availability, quotation and delivery.';
+      window.open('https://wa.me/254727423376?text=' + encodeURIComponent(message), '_blank', 'noopener');
+      productDialog.close();
+    });
     function filterCatalogue() {
       const term = catalogueSearch.value.trim().toLowerCase();
       const category = catalogueCategory.value;
