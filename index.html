@@ -163,6 +163,44 @@
       .searchbar button { min-width:48px; }
       .sticky-whatsapp { right:10px; bottom:10px; padding:10px 13px; }
     }
+  
+    /* TeamAfriSale hybrid marketplace homepage */
+    .hybrid-home { padding:42px 5.5% 22px; background:linear-gradient(135deg,#f5fff8 0%,#dff7e7 58%,#fffdf6 100%); color:#173f2c; }
+    .hybrid-home-heading { max-width:900px; margin:0 auto 26px; text-align:center; }
+    .hybrid-kicker { display:block; color:#557b60; font-size:11px; font-weight:800; letter-spacing:2px; }
+    .hybrid-home h1 { margin:8px 0 12px; color:#173f2c; font-size:clamp(34px,5vw,58px); line-height:1.08; letter-spacing:-1.5px; }
+    .hybrid-home h1 span { color:#26734c; }
+    .hybrid-home-heading > p { max-width:700px; margin:0 auto; color:#53695a; font-size:16px; }
+    .hybrid-search { display:flex; gap:8px; max-width:650px; margin:20px auto 12px; padding:6px; background:#fff; border:1px solid #d8e8d9; border-radius:12px; box-shadow:0 7px 24px #245c4310; }
+    .hybrid-search input { flex:1; min-width:0; padding:13px 14px; border:0; outline:0; font:inherit; }
+    .hybrid-search button { padding:0 24px; border:0; border-radius:8px; background:#245c43; color:#fff; font-weight:700; cursor:pointer; }
+    .hybrid-trustline { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; color:#55705d; font-size:12px; }
+    .hybrid-trustline span:before { content:"✓ "; color:#b18a36; font-weight:900; }
+    .hybrid-experience-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; max-width:1320px; margin:0 auto; }
+    .hybrid-experience-card { position:relative; display:block; min-width:0; height:270px; overflow:hidden; border:2px solid #c9a24d88; border-radius:15px; background:#e6f1e7; color:#fff; text-decoration:none; box-shadow:0 7px 22px #245c4315; isolation:isolate; }
+    .hybrid-experience-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; z-index:-2; }
+    .hybrid-experience-card:hover img,.hybrid-experience-card:focus img { transform:scale(1.06); }
+    .hybrid-card-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#10291b05 15%,#10291bdb 100%); }
+    .hybrid-card-copy { position:absolute; left:17px; right:14px; bottom:17px; display:flex; flex-direction:column; gap:5px; }
+    .hybrid-card-copy small { color:#f3d995; font-size:10px; font-weight:800; letter-spacing:1.5px; }
+    .hybrid-card-copy strong { font-size:clamp(17px,1.8vw,23px); line-height:1.15; }
+    .hybrid-card-copy em { color:#f2f8f2; font-size:12px; font-style:normal; }
+    .hybrid-home-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 20px; max-width:1320px; margin:18px auto 0; padding:12px 15px; border-top:1px solid #c9a24d77; color:#245c43; font-size:13px; }
+    .hybrid-home-footer span { color:#607668; }
+    .hybrid-home-footer a,.hybrid-popular-heading > a { color:#245c43; font-weight:800; text-decoration:none; }
+    .hybrid-popular { padding:28px 5.5% 34px; background:#fff; }
+    .hybrid-popular-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; max-width:1320px; margin:0 auto 16px; }
+    .hybrid-popular-heading h2 { margin:4px 0; font-size:25px; }
+    .hybrid-popular-heading p { margin:0; color:#65766a; font-size:13px; }
+    .hybrid-product-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; max-width:1320px; margin:0 auto; }
+    .hybrid-product-row a { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #dce9dd; border-radius:12px; background:#fff; color:#245c43; text-decoration:none; box-shadow:0 4px 14px #245c430d; }
+    .hybrid-product-row img { width:100%; height:145px; padding:9px; object-fit:contain; background:#f7faf7; }
+    .hybrid-product-row strong { padding:10px 12px 0; font-size:14px; }
+    .hybrid-product-row span { padding:2px 12px 12px; color:#63786a; font-size:12px; }
+    .hybrid-product-note { max-width:1320px; margin:12px auto 0; color:#7a877d; font-size:11px; }
+    @media(max-width:900px) { .hybrid-experience-grid,.hybrid-product-row { grid-template-columns:repeat(2,minmax(0,1fr)); } .hybrid-experience-card { height:230px; } }
+    @media(max-width:560px) { .hybrid-home { padding:30px 5% 16px; } .hybrid-experience-grid { gap:9px; } .hybrid-experience-card { height:190px; border-radius:11px; } .hybrid-card-copy { left:11px; right:9px; bottom:12px; } .hybrid-card-copy strong { font-size:16px; } .hybrid-card-copy em { font-size:10px; } .hybrid-popular { padding:24px 5%; } .hybrid-popular-heading { align-items:start; flex-direction:column; } .hybrid-product-row { gap:9px; } .hybrid-product-row img { height:110px; } .hybrid-product-row strong { font-size:12px; } .hybrid-search button { padding:0 16px; } }
+
   </style>
 </head>
 <body>
@@ -189,52 +227,47 @@
   </header>
 
   <main>
-    <section class="hero solar-home-hero" id="home">
-      <div class="hero-content">
-        <span class="hero-kicker">TEAMAFRISALE PRODUCT MARKETPLACE</span>
-        <h1>Find What You Need.<br><span class="hero-highlight">We Help You Source It.</span></h1>
-        <p class="hero-lead">Explore products across solar energy, LPG and gas equipment, properties, water pumps, and electronics. Browse the catalogue or tell us exactly what you need.</p>
-        <p class="hero-location">Based in Kenya, TeamAfriSale is building a product sourcing and supply marketplace. Send your requirements and we will work to identify suitable options and request quotations.</p>
-        <div class="hero-actions">
-          <a class="button hero-primary" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20would%20like%20a%20solar%20product%20quotation.%20Please%20help%20me%20choose%20a%20suitable%20system." target="_blank" rel="noopener">Request a Product Quote</a>
-          <a class="button hero-secondary" href="b2b.html">Business &amp; Bulk Orders</a>
-          <a class="button hero-secondary" href="#more-verified-products">Browse Product Catalogue</a>
-        </div>
-        <div class="hero-points" aria-label="Marketplace enquiry information">
-          <span>✓ Five focused product categories</span>
-          <span>✓ Sourcing enquiries welcome</span>
-          <span>✓ Quotes confirmed before ordering</span>
-        </div>
-        <p class="hero-tagline">Your Needs, Our Mission. <span>Order. Source. Supply. Deliver.</span></p>
-      </div>
-      <div class="solar-showcase" aria-label="Featured solar product categories">
-        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20solar%20panels.%20Please%20confirm%20wattage%2C%20brand%2C%20warranty%20and%20delivery." target="_blank" rel="noopener">
-          <img src="https://zaionsolarkenya.co.ke/media/product_images/jinko2.png" alt="Jinko bifacial solar panel" loading="eager" decoding="async">
-          <span><strong>Solar Panels</strong><small>High-efficiency PV modules</small></span>
-        </a>
-        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20a%20hybrid%20solar%20inverter.%20Please%20confirm%20capacity%2C%20battery%20compatibility%20and%20warranty." target="_blank" rel="noopener">
-          <img src="https://multline.co.ke/wp-content/uploads/2024/09/srne-4.jpeg" alt="SRNE hybrid solar inverter" loading="eager" decoding="async">
-          <span><strong>Hybrid Inverters</strong><small>Home &amp; business backup</small></span>
-        </a>
-        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20a%20lithium%20solar%20battery.%20Please%20confirm%20usable%20capacity%2C%20voltage%20and%20warranty." target="_blank" rel="noopener">
-          <img src="https://multline.co.ke/wp-content/uploads/2024/08/Felicity-5kWh-48v-Lithium-Solar-Battery-in-Kenya.webp" alt="Felicity lithium solar battery" loading="eager" decoding="async">
-          <span><strong>Lithium Batteries</strong><small>Energy storage solutions</small></span>
-        </a>
-        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20a%20complete%20home%20solar%20system.%20Please%20help%20size%20it%20for%20my%20appliances." target="_blank" rel="noopener">
-          <img src="https://kreatives.co.ke/public/uploads/all/ct1CwcyJlBPeiXGO6SiYRGRBK4M4GAB5PtyEVIcK.webp" alt="Complete home solar kit with panels, inverter and battery" loading="eager" decoding="async">
-          <span><strong>Home Solar Systems</strong><small>Complete system options</small></span>
-        </a>
-        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20quote%20for%20solar%20street%20or%20security%20lights.%20Please%20confirm%20brightness%2C%20battery%20and%20warranty." target="_blank" rel="noopener">
-          <img src="https://solarvet.co.ke/wp-content/uploads/2025/03/100W-SOLAR-LED-STREET-LIGHT.jpg" alt="Solar LED street light" loading="eager" decoding="async">
-          <span><strong>Solar Street Lights</strong><small>Outdoor &amp; security lighting</small></span>
-        </a>
-        <a class="solar-feature-card" href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20need%20a%20solar%20water%20pump.%20Please%20help%20check%20the%20right%20pump%20for%20my%20water%20source%20and%20required%20flow." target="_blank" rel="noopener">
-          <img src="https://www.dripstech.co.ke/images/gmc/406bf3e2.jpg" alt="Solar submersible borehole water pump" loading="eager" decoding="async">
-          <span><strong>Solar Water Pumps</strong><small>Farm &amp; water supply needs</small></span>
-        </a>
-      </div>
-      <p class="solar-disclaimer">Product photos are supplier reference examples only. TeamAfriSale stock, supplier relationship, prices and availability are not implied; all details are checked before an order.</p>
-    </section>
+    <section class="hybrid-home" id="home">
+  <div class="hybrid-home-heading">
+    <span class="hybrid-kicker">TEAMAFRISALE · AFRICAN COMMERCE & SOURCING</span>
+    <h1>Everything You Need.<br><span>One Place to Start.</span></h1>
+    <p>Discover products, connect with sourcing options and explore supply solutions for homes, businesses and projects.</p>
+    <form class="hybrid-search" action="#catalogue">
+      <input id="hybridSearchInput" type="search" placeholder="What are you looking for today?" aria-label="Search TeamAfriSale catalogue">
+      <button type="submit">Search</button>
+    </form>
+    <div class="hybrid-trustline"><span>Five focused categories</span><span>Quotation-led sourcing</span><span>Kenya-based starting point</span></div>
+  </div>
+  <div class="hybrid-experience-grid" aria-label="Explore TeamAfriSale marketplace">
+    <a class="hybrid-experience-card" href="#catalogue">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Online shopping and product discovery" loading="eager">
+      <span class="hybrid-card-shade"></span><span class="hybrid-card-copy"><small>01 · DISCOVER</small><strong>Shop Products</strong><em>Explore products across our catalogue →</em></span>
+    </a>
+    <a class="hybrid-experience-card" href="#source">
+      <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="International sourcing and logistics" loading="eager">
+      <span class="hybrid-card-shade"></span><span class="hybrid-card-copy"><small>02 · SOURCE</small><strong>Find a Supplier</strong><em>Tell us what you need →</em></span>
+    </a>
+    <a class="hybrid-experience-card" href="#categories">
+      <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Local retail shop and supply" loading="eager">
+      <span class="hybrid-card-shade"></span><span class="hybrid-card-copy"><small>03 · LOCAL SUPPLY</small><strong>Shop &amp; Supply Locally</strong><em>Explore our focus categories →</em></span>
+    </a>
+    <a class="hybrid-experience-card" href="solar-solutions.html">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Solar panels in a renewable energy installation" loading="eager">
+      <span class="hybrid-card-shade"></span><span class="hybrid-card-copy"><small>04 · ENERGY</small><strong>Solar Solutions</strong><em>Home, hotel, farm &amp; business systems →</em></span>
+    </a>
+  </div>
+  <div class="hybrid-home-footer"><strong>Your Needs, Our Mission.</strong><span>Order · Source · Supply · Deliver</span><a href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20would%20like%20help%20with%20a%20product%20quotation." target="_blank" rel="noopener">Request a quotation ↗</a></div>
+</section>
+<section class="hybrid-popular" id="popular-products">
+  <div class="hybrid-popular-heading"><div><span class="hybrid-kicker">START EXPLORING</span><h2>Popular Product Starting Points</h2><p>Ask us to check specifications, supplier options, current availability and a quotation.</p></div><a href="#catalogue">View full catalogue →</a></div>
+  <div class="hybrid-product-row">
+    <a href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20help%20me%20source%20solar%20panels." target="_blank" rel="noopener"><img src="https://zaionsolarkenya.co.ke/media/product_images/jinko2.png" alt="Solar panels" loading="lazy"><strong>Solar Panels</strong><span>Request options &amp; quote →</span></a>
+    <a href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20help%20me%20source%20a%20hybrid%20solar%20inverter." target="_blank" rel="noopener"><img src="https://multline.co.ke/wp-content/uploads/2024/09/srne-4.jpeg" alt="Hybrid solar inverter" loading="lazy"><strong>Hybrid Inverters</strong><span>Request options &amp; quote →</span></a>
+    <a href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20please%20help%20me%20source%20a%20lithium%20solar%20battery." target="_blank" rel="noopener"><img src="https://multline.co.ke/wp-content/uploads/2024/08/Felicity-5kWh-48v-Lithium-Solar-Battery-in-Kenya.webp" alt="Lithium solar battery" loading="lazy"><strong>Lithium Batteries</strong><span>Request options &amp; quote →</span></a>
+    <a href="https://wa.me/254727423376?text=Hello%20TeamAfriSale%2C%20I%20need%20a%20complete%20solar%20system%20quotation." target="_blank" rel="noopener"><img src="https://kreatives.co.ke/public/uploads/all/ct1CwcyJlBPeiXGO6SiYRGRBK4M4GAB5PtyEVIcK.webp" alt="Complete solar system" loading="lazy"><strong>Complete Solar Systems</strong><span>Request options &amp; quote →</span></a>
+  </div>
+  <p class="hybrid-product-note">Product images are illustrative supplier references. They do not indicate TeamAfriSale stock, a supplier partnership or confirmed availability.</p>
+</section>
 
     <div class="marketplace-intro" aria-label="Marketplace shortcuts">
       <div class="marketplace-intro-inner">
@@ -848,6 +881,15 @@
         if (found) count++;
       });
       catalogueStatus.textContent = 'Showing ' + count + ' of 55 catalogue items.';
+    }
+    const hybridSearchForm = document.querySelector('.hybrid-search');
+    if (hybridSearchForm) {
+      hybridSearchForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        catalogueSearch.value = document.getElementById('hybridSearchInput').value.trim();
+        filterCatalogue();
+        document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+      });
     }
     catalogueSearch.addEventListener('input', filterCatalogue);
     catalogueCategory.addEventListener('change', filterCatalogue);
