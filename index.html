@@ -239,7 +239,7 @@
     <span class="hybrid-kicker">TEAMAFRISALE · AFRICAN COMMERCE & SOURCING</span>
     <h1>Everything You Need.<br><span>One Place to Start.</span></h1>
     <p>Discover products, connect with sourcing options and explore supply solutions for homes, businesses and projects.</p>
-    <form class="hybrid-search" action="#catalogue" onsubmit="event.preventDefault();document.getElementById('catalogueSearch').value=document.getElementById('hybridSearchInput').value;document.getElementById('catalogueSearch').dispatchEvent(new Event('input'));document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});">
+    <form class="hybrid-search" action="#catalogue" >
       <input id="hybridSearchInput" type="search" placeholder="What are you looking for today?" aria-label="Search TeamAfriSale catalogue">
       <button type="submit">Search</button>
     </form>
@@ -247,11 +247,11 @@
   </div>
   <div class="hybrid-experience-grid" aria-label="Explore TeamAfriSale marketplace">
     <a class="hybrid-experience-card hybrid-discover" href="#catalogue">
-      <img src="https://images.unsplash.com/photo-155674 bag?auto=format&fit=crop&w=1000&q=85" alt="Online shopping and product discovery" loading="eager">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85" alt="Online shopping and product discovery" loading="eager">
       <span class="hybrid-card-shade"></span><span class="hybrid-card-copy"><small>01 · DISCOVER</small><strong>Shop Products</strong><em>Explore products across our catalogue →</em></span>
     </a>
     <a class="hybrid-experience-card hybrid-source" href="#source">
-      <img src="https://images.unsplash.com/photo-1586528116311-4a?auto=format&fit=crop&w=1000&q=85" alt="International sourcing and logistics" loading="eager">
+      <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1000&q=85" alt="International sourcing and logistics" loading="eager">
       <span class="hybrid-card-shade"></span><span class="hybrid-card-copy"><small>02 · SOURCE</small><strong>Find a Supplier</strong><em>Tell us what you need →</em></span>
     </a>
     <a class="hybrid-experience-card hybrid-local" href="#categories">
@@ -950,6 +950,15 @@
         if (found) count++;
       });
       catalogueStatus.textContent = 'Showing ' + count + ' of 55 catalogue items.';
+    }
+    const hybridSearchForm = document.querySelector('.hybrid-search');
+    if (hybridSearchForm) {
+      hybridSearchForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        catalogueSearch.value = document.getElementById('hybridSearchInput').value.trim();
+        filterCatalogue();
+        document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+      });
     }
     catalogueSearch.addEventListener('input', filterCatalogue);
     catalogueCategory.addEventListener('change', filterCatalogue);
